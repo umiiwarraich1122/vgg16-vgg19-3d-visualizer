@@ -19,18 +19,18 @@ export default function BottomBar() {
   const activeWeightNum = currentStage?.weightLayerNumber ?? null;
 
   return (
-    <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-30 glass-panel-strong rounded-2xl px-5 py-3 flex flex-col items-center gap-2.5 max-w-[calc(100vw-1.5rem)]">
-      {/* Row 1: Model Switcher + Playback + View Modes */}
-      <div className="flex flex-wrap items-center justify-center gap-2.5">
+    <div className="pointer-events-auto glass-panel-strong rounded-2xl px-3.5 py-2 flex flex-col items-center gap-2 w-full max-w-[1040px]">
+      {/* Row 1: Single crisp horizontal control row */}
+      <div className="flex items-center justify-center gap-2 flex-wrap">
         {/* Model Switcher: VGG-16 vs VGG-19 */}
-        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-black/40 border border-white/10 shrink-0">
+        <div className="flex items-center gap-1 p-1 rounded-xl bg-black/40 border border-white/10 shrink-0">
           {(['vgg16', 'vgg19'] as const).map((variant) => {
             const active = modelVariant === variant;
             return (
               <button
                 key={variant}
                 onClick={() => setModelVariant(variant)}
-                className="btn-interactive px-4 py-1.5 rounded-lg text-sm font-bold cursor-pointer whitespace-nowrap"
+                className="btn-interactive px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer whitespace-nowrap"
                 style={{
                   background: active
                     ? variant === 'vgg19'
@@ -38,7 +38,7 @@ export default function BottomBar() {
                       : 'linear-gradient(135deg, #00e5ff, #4fc3f7)'
                     : 'rgba(255, 255, 255, 0.04)',
                   color: active ? '#07080f' : '#d8dff5',
-                  boxShadow: active ? '0 0 14px rgba(0, 229, 255, 0.35)' : 'none',
+                  boxShadow: active ? '0 0 12px rgba(0, 229, 255, 0.35)' : 'none',
                 }}
                 title={
                   variant === 'vgg16'
@@ -52,13 +52,13 @@ export default function BottomBar() {
           })}
         </div>
 
-        <div className="h-6 w-px bg-white/10 hidden sm:block" />
+        <div className="h-5 w-px bg-white/10 hidden md:block" />
 
         {/* Transport Controls */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 shrink-0">
           <button
             onClick={togglePlaying}
-            className="btn-interactive px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer flex items-center gap-2 whitespace-nowrap"
+            className="btn-interactive px-3.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
             style={{
               background: isPlaying ? 'rgba(105, 240, 174, 0.16)' : 'rgba(255, 255, 255, 0.07)',
               color: isPlaying ? '#69f0ae' : '#ffffff',
@@ -74,27 +74,27 @@ export default function BottomBar() {
 
           <button
             onClick={() => stepStage(-1, true)}
-            className="btn-interactive px-4 py-2 rounded-xl text-sm font-semibold bg-white/[0.06] hover:bg-white/12 border border-white/15 cursor-pointer whitespace-nowrap"
+            className="btn-interactive px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/[0.06] hover:bg-white/12 border border-white/15 cursor-pointer whitespace-nowrap"
             title={`Previous of ${modelConfig.weightLayerCount} layers (Left Arrow)`}
           >
             ◀ Prev
           </button>
           <button
             onClick={() => stepStage(1, true)}
-            className="btn-interactive px-4 py-2 rounded-xl text-sm font-semibold bg-white/[0.06] hover:bg-white/12 border border-white/15 cursor-pointer whitespace-nowrap"
+            className="btn-interactive px-3 py-1.5 rounded-xl text-xs font-semibold bg-white/[0.06] hover:bg-white/12 border border-white/15 cursor-pointer whitespace-nowrap"
             title={`Next of ${modelConfig.weightLayerCount} layers (Right Arrow)`}
           >
             Next ▶
           </button>
         </div>
 
-        <div className="h-6 w-px bg-white/10 hidden sm:block" />
+        <div className="h-5 w-px bg-white/10 hidden md:block" />
 
         {/* Example + Full Example + Architecture Buttons */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 shrink-0">
           <button
             onClick={openCatExample}
-            className="btn-interactive px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer whitespace-nowrap"
+            className="btn-interactive px-3.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer whitespace-nowrap"
             style={{
               background:
                 viewMode === 'cat-example'
@@ -111,7 +111,7 @@ export default function BottomBar() {
 
           <button
             onClick={openCatFull}
-            className="btn-interactive px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer whitespace-nowrap"
+            className="btn-interactive px-3.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer whitespace-nowrap"
             style={{
               background:
                 viewMode === 'cat-full'
@@ -128,7 +128,7 @@ export default function BottomBar() {
 
           <button
             onClick={triggerCameraReset}
-            className="btn-interactive px-4 py-2 rounded-xl text-sm font-semibold cursor-pointer whitespace-nowrap"
+            className="btn-interactive px-3.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer whitespace-nowrap"
             style={{
               background:
                 viewMode === 'overview'
@@ -144,33 +144,35 @@ export default function BottomBar() {
         </div>
       </div>
 
-      {/* Row 2: Quick 1..16 / 1..19 Layer Jump Strip */}
-      <div className="flex items-center gap-1.5 flex-wrap justify-center">
-        <span className="text-xs font-bold uppercase tracking-wider mr-1.5 text-amber-300">
-          {modelConfig.weightLayerCount} Layers:
-        </span>
-        {modelConfig.weightLayers.map((layer) => {
-          const num = layer.weightLayerNumber!;
-          const active = activeWeightNum === num && viewMode !== 'overview';
-          const color = CATEGORY_COLORS[layer.category];
-          return (
-            <button
-              key={layer.id}
-              onClick={() => selectWeightLayer(num)}
-              title={`${layer.name} — ${layer.outputShape}`}
-              className="btn-interactive w-8 h-8 rounded-lg text-xs font-mono font-bold cursor-pointer flex items-center justify-center"
-              style={{
-                background: active ? color : 'rgba(255, 255, 255, 0.06)',
-                color: active ? '#07080f' : '#d5dcf0',
-                border: active ? `1px solid ${color}` : '1px solid rgba(255, 255, 255, 0.12)',
-                boxShadow: active ? `0 0 12px ${color}99` : 'none',
-              }}
-            >
-              {num}
-            </button>
-          );
-        })}
-      </div>
+      {/* Row 2: Quick 1..16 / 1..19 Layer Strip (hidden in cat-example since CatFilmstrip already shows L1..L19) */}
+      {viewMode !== 'cat-example' && (
+        <div className="flex items-center gap-1 overflow-x-auto max-w-full pb-0.5">
+          <span className="text-[11px] font-bold uppercase tracking-wider mr-1 text-amber-300 shrink-0">
+            {modelConfig.weightLayerCount} Layers:
+          </span>
+          {modelConfig.weightLayers.map((layer) => {
+            const num = layer.weightLayerNumber!;
+            const active = activeWeightNum === num && viewMode !== 'overview';
+            const color = CATEGORY_COLORS[layer.category];
+            return (
+              <button
+                key={layer.id}
+                onClick={() => selectWeightLayer(num)}
+                title={`${layer.name} — ${layer.outputShape}`}
+                className="btn-interactive w-7 h-7 rounded-lg text-xs font-mono font-bold cursor-pointer flex items-center justify-center shrink-0"
+                style={{
+                  background: active ? color : 'rgba(255, 255, 255, 0.06)',
+                  color: active ? '#07080f' : '#d5dcf0',
+                  border: active ? `1px solid ${color}` : '1px solid rgba(255, 255, 255, 0.12)',
+                  boxShadow: active ? `0 0 12px ${color}99` : 'none',
+                }}
+              >
+                {num}
+              </button>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

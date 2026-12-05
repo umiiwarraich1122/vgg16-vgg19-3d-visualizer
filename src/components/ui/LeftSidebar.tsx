@@ -48,7 +48,7 @@ export default function LeftSidebar() {
     listMode === '16-layers' ? modelConfig.weightLayers : modelConfig.stages;
 
   return (
-    <aside className="fixed top-4 left-4 bottom-28 z-30 w-68 glass-panel-strong rounded-2xl flex flex-col overflow-hidden">
+    <aside className="fixed top-4 left-4 z-30 w-64 max-h-[calc(100vh-12.5rem)] glass-panel-strong rounded-2xl flex flex-col overflow-hidden">
       {/* Header */}
       <div
         className="px-4 py-3.5 shrink-0"
