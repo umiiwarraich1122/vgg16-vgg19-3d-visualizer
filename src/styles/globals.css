@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #07080f;
+  --bg-secondary: #0d0f1a;
+  --bg-panel: #131629;
+  --bg-elevated: #1a1e36;
+
+  --accent-blue: #4fc3f7;
+  --accent-cyan: #00e5ff;
+  --accent-orange: #ffab40;
+  --accent-amber: #ffd740;
+  --accent-purple: #b388ff;
+  --accent-green: #69f0ae;
+  --accent-pink: #ff6e9c;
+  --accent-teal: #64ffda;
+
+  --text-primary: #f1f3f9;
+  --text-secondary: #b8bed4;
+  --text-muted: #767d99;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-active: rgba(79, 195, 247, 0.35);
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html, body, #root {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.glass-panel {
+  background: linear-gradient(140deg, rgba(19, 22, 41, 0.92) 0%, rgba(11, 13, 24, 0.96) 100%);
+  backdrop-filter: blur(28px) saturate(1.4);
+  -webkit-backdrop-filter: blur(28px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.glass-panel-strong {
+  background: linear-gradient(140deg, rgba(21, 25, 48, 0.96) 0%, rgba(11, 13, 24, 0.98) 100%);
+  backdrop-filter: blur(36px) saturate(1.5);
+  -webkit-backdrop-filter: blur(36px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: 0 18px 56px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Smooth hover & press animation for all UI buttons */
+.btn-interactive {
+  transition:
+    transform 190ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 190ms ease,
+    border-color 190ms ease,
+    background-color 190ms ease,
+    filter 190ms ease;
+}
+
+.btn-interactive:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 6px 18px rgba(0, 229, 255, 0.25);
+  filter: brightness(1.14);
+}
+
+.btn-interactive:active {
+  transform: translateY(0) scale(0.96);
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 10px rgba(0, 229, 255, 0.6);
+  cursor: pointer;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+.animate-pulse-glow {
+  animation: pulseGlow 2.4s ease-in-out infinite;
+}
