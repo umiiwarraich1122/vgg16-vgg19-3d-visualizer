@@ -294,11 +294,11 @@ function StageNode({
 
       {/* Top Labels */}
       {showLabels && (
-        <group position={[0, h / 2 + 0.36, 0]}>
+        <group position={[0, h / 2 + 0.42, 0]}>
           {stage.weightLayerNumber !== null && (
             <Text
-              position={[0, 0.56, 0]}
-              fontSize={0.2}
+              position={[0, 0.54, 0]}
+              fontSize={0.175}
               color={isSelected ? '#00e5ff' : '#ffd740'}
               anchorX="center"
               anchorY="bottom"
@@ -308,8 +308,8 @@ function StageNode({
             </Text>
           )}
           <Text
-            position={[0, 0.32, 0]}
-            fontSize={0.21}
+            position={[0, 0.31, 0]}
+            fontSize={0.185}
             color={isSelected ? '#ffffff' : isDimmed ? '#5a617a' : '#e6ebf7'}
             anchorX="center"
             anchorY="bottom"
@@ -317,8 +317,8 @@ function StageNode({
             {stage.shortName}
           </Text>
           <Text
-            position={[0, 0.1, 0]}
-            fontSize={0.145}
+            position={[0, 0.11, 0]}
+            fontSize={0.12}
             color={isDimmed ? '#464b61' : '#8d96b8'}
             anchorX="center"
             anchorY="bottom"
@@ -326,8 +326,8 @@ function StageNode({
             {stage.outputShape.replace(' (1D Vector)', '').replace(' Class Probabilities', ' cls')}
           </Text>
           <Text
-            position={[0, -0.1, 0]}
-            fontSize={0.14}
+            position={[0, -0.07, 0]}
+            fontSize={0.12}
             color={isDimmed ? '#464b61' : stage.totalParams > 0 ? '#69f0ae' : '#64708f'}
             anchorX="center"
             anchorY="bottom"
@@ -494,13 +494,13 @@ function CameraController() {
 
   const controlsRef = useRef<OrbitControlsImpl>(null);
   const { camera, gl } = useThree();
-  const desiredCamPos = useRef(new THREE.Vector3(9.5, 4.6, 22.5));
+  const desiredCamPos = useRef(new THREE.Vector3(10.5, 5.4, 29.0));
   const desiredTarget = useRef(new THREE.Vector3(-0.3, 0, 0));
   const isAnimating = useRef(false);
 
   // Switch between Overview, Exploded Layer Detail, Cat Example, and Full Cat Pipeline cameras
   useEffect(() => {
-    const zOffset = modelVariant === 'vgg19' ? 2.6 : 0;
+    const zOffset = modelVariant === 'vgg19' ? 4.2 : 0;
     if (viewMode === 'layer-detail') {
       desiredCamPos.current.set(0, 2.8, 17.5);
       desiredTarget.current.set(0, 0.1, 0);
@@ -510,11 +510,11 @@ function CameraController() {
       desiredTarget.current.set(1.2, 0.15, 0);
       isAnimating.current = true;
     } else if (viewMode === 'cat-full') {
-      desiredCamPos.current.set(9.5, 4.6, 23.5 + zOffset);
+      desiredCamPos.current.set(10.5, 5.4, 30.0 + zOffset);
       desiredTarget.current.set(0, 0, 0);
       isAnimating.current = true;
     } else {
-      desiredCamPos.current.set(9.5, 4.6, 22.5 + zOffset);
+      desiredCamPos.current.set(10.5, 5.4, 29.0 + zOffset);
       desiredTarget.current.set(-0.3, 0, 0);
       isAnimating.current = true;
     }
@@ -598,7 +598,7 @@ function CameraController() {
 }
 
 export default function VGGScene() {
-  const defaultCameraPos = useMemo<[number, number, number]>(() => [9.5, 4.6, 22.5], []);
+  const defaultCameraPos = useMemo<[number, number, number]>(() => [10.5, 5.4, 29.0], []);
   const modelVariant = useVGGStore((s) => s.modelVariant);
   const viewMode = useVGGStore((s) => s.viewMode);
   const selectedStageId = useVGGStore((s) => s.selectedStageId);

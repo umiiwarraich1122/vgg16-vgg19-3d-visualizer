@@ -156,11 +156,11 @@ function CatFullStageNode({
 
       {/* Top Labels */}
       {showLabels && (
-        <group position={[0, h / 2 + 0.36, 0]}>
+        <group position={[0, h / 2 + 0.42, 0]}>
           {stage.weightLayerNumber !== null && (
             <Text
               position={[0, 0.54, 0]}
-              fontSize={0.19}
+              fontSize={0.175}
               color="#ffd740"
               anchorX="center"
               anchorY="bottom"
@@ -170,8 +170,8 @@ function CatFullStageNode({
             </Text>
           )}
           <Text
-            position={[0, 0.3, 0]}
-            fontSize={0.2}
+            position={[0, 0.31, 0]}
+            fontSize={0.185}
             color="#eef2ff"
             anchorX="center"
             anchorY="bottom"
@@ -179,8 +179,8 @@ function CatFullStageNode({
             {stage.shortName}
           </Text>
           <Text
-            position={[0, 0.08, 0]}
-            fontSize={0.135}
+            position={[0, 0.11, 0]}
+            fontSize={0.12}
             color="#8d96b8"
             anchorX="center"
             anchorY="bottom"
@@ -188,8 +188,8 @@ function CatFullStageNode({
             {stage.outputShape.replace(' (1D Vector)', '').replace(' Class Probabilities', ' cls')}
           </Text>
           <Text
-            position={[0, -0.12, 0]}
-            fontSize={0.135}
+            position={[0, -0.07, 0]}
+            fontSize={0.12}
             color={stage.totalParams > 0 ? '#69f0ae' : '#64708f'}
             anchorX="center"
             anchorY="bottom"

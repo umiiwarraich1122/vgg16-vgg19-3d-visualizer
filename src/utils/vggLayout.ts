@@ -45,6 +45,7 @@ function channelVisualThickness(channels: number): number {
 function buildStageLayouts(stages: VGGStage[]): StageLayout[] {
   let cursorX = 0;
   let prevBlock: VGGBlockId | null = null;
+  let prevCenterX: number | null = null;
 
   const layouts: StageLayout[] = stages.map((stage) => {
     let w = 0.5;
@@ -70,11 +71,19 @@ function buildStageLayouts(stages: VGGStage[]): StageLayout[] {
       d = 0.46;
     }
 
-    const blockGap = prevBlock !== null && prevBlock !== stage.block ? 0.52 : 0;
-    const intraGap = stage.category === 'input' ? 0.85 : 0.48;
-    cursorX += blockGap + w / 2;
-    const x = cursorX;
-    cursorX += w / 2 + intraGap;
+    const blockGap = prevBlock !== null && prevBlock !== stage.block ? 0.55 : 0;
+    const poolDropGap = stage.category === 'pool' ? 0.45 : 0;
+    const intraGap = stage.category === 'input' ? 1.1 : 0.85;
+
+    let x = cursorX + blockGap + poolDropGap + w / 2;
+    // Guarantee minimum center-to-center spacing so 3D labels never collide
+    if (prevCenterX !== null) {
+      const minCenterStep = stage.category === 'pool' ? 1.95 : 1.62;
+      x = Math.max(x, prevCenterX + minCenterStep);
+    }
+
+    cursorX = x + w / 2 + intraGap;
+    prevCenterX = x;
     prevBlock = stage.block;
 
     return {
